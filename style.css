@@ -1,0 +1,51 @@
+body {
+    height: 100vh;              
+    display: flex;              
+    justify-content: center;     
+    align-items: center;         
+    margin: 0;                   
+}
+
+.popup-modal {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -60%); 
+}
+
+.popup-modal.show {
+    opacity: 1;                        
+    pointer-events: auto;
+    
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    background-color: blue;
+    color: white;
+    z-index: 1000;
+    transform: translate(-50%, -50%); 
+    padding: 2rem;
+    border-radius: 8px;
+    transition: 
+        transform 0.3s ease, 
+        opacity 0.3s ease;
+}
+
+.backdrop {
+    position: fixed;
+    opacity: 0;             
+    pointer-events: none; 
+}
+
+.backdrop.show {
+    opacity: 1;             
+    pointer-events: auto;
+
+    position: fixed;        
+    inset: 0;            
+    
+    background: rgba(0, 0, 0, 0.5); 
+    
+    transition: opacity 0.3s ease; 
+    z-index: 999;           
+}
